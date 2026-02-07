@@ -1,0 +1,66 @@
+[project]
+name = "iflow-mcp_gongrzhe-yolo-mcp-server"
+version = "0.1.0"
+description = "YOLO MCP Service - A powerful YOLO computer vision service that integrates with Claude AI through Model Context Protocol"
+readme = "Readme.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "GongRzhe", email = "gongrzhe@example.com"}
+]
+maintainers = [
+    {name = "iflow-mcp", email = "iflow-mcp@example.com"}
+]
+keywords = ["mcp", "yolo", "object-detection", "computer-vision", "ai", "machine-learning"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "mcp>=0.9.0",
+    "ultralytics>=8.0.0",
+    "opencv-python>=4.8.0",
+    "numpy>=1.24.0",
+    "pillow>=10.0.0",
+]
+
+[project.scripts]
+yolo-mcp-server = "server:main"
+
+[project.urls]
+Homepage = "https://github.com/GongRzhe/YOLO-MCP-Server"
+Repository = "https://github.com/iflow-mcp/gongrzhe-yolo-mcp-server"
+Issues = "https://github.com/iflow-mcp/gongrzhe-yolo-mcp-server/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+exclude = [
+    "*.pyc",
+    "__pycache__",
+    ".git",
+    ".github",
+    "*.md",
+    "LICENSE",
+    "setup.py",
+    "requirements.txt",
+]
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+    "*.pyc",
+    "__pycache__",
+    ".git",
+    ".github",
+]

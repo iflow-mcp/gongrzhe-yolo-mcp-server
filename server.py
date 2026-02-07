@@ -1322,7 +1322,9 @@ def test_connection() -> Dict[str, Any]:
     }
 
 # Modify the main execution section
-if __name__ == "__main__":
+
+def main():
+    """Main entry point for the YOLO MCP server"""
     logger.info("Starting YOLO MCP service")
     
     # Start the camera watchdog thread
@@ -1330,3 +1332,6 @@ if __name__ == "__main__":
     
     # Initialize and run server
     mcp.run(transport='stdio')
+
+if __name__ == "__main__":
+    main()
